@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MY EXAM | Chargement</title>
+  <link rel="stylesheet" href="css/loader.css">
+</head>
+<body>
+  <main class="loader" aria-labelledby="loader-title">
+    <a class="brand" href="index.html" aria-label="MY EXAM, accueil">
+      <span class="brand-mark" aria-hidden="true">MY</span>
+      <span class="brand-name"><span>MY</span> <em>EXAM</em></span>
+    </a>
+    <div class="loader-ring" role="progressbar" aria-label="Chargement du site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#126ba0"></stop>
+            <stop offset="100%" stop-color="#c20e5b"></stop>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="100" cy="100" r="90"></circle>
+        <circle class="ring-progress" cx="100" cy="100" r="90"></circle>
+      </svg>
+      <div class="ring-content">
+        <div class="percent"><span id="percent">0</span><span class="percent-sign">%</span></div>
+        <span class="loading-label">Chargement</span>
+      </div>
+    </div>
+    <h1 class="slogan" id="loader-title">Le professeur au <span>tableau.</span></h1>
+    <p class="loading-note">Préparez-vous à découvrir MY EXAM</p>
+    <a class="skip" href="index.html">Accéder directement au site</a>
+  </main>
+  <script>
+    (() => {
+      const duration = 4000;
+      const startedAt = performance.now();
+      const percent = document.getElementById('percent');
+      const ring = document.querySelector('.ring-progress');
+      const progress = document.querySelector('.loader-ring');
+      const circumference = 2 * Math.PI * 90;
+      ring.style.strokeDasharray = String(circumference);
+
+      function update(now) {
+        const ratio = Math.min((now - startedAt) / duration, 1);
+        const value = Math.floor(ratio * 100);
+        percent.textContent = String(value);
+        progress.setAttribute('aria-valuenow', String(value));
+        ring.style.strokeDashoffset = String(circumference * (1 - ratio));
+
+        if (ratio < 1) {
+          requestAnimationFrame(update);
+        } else {
+          window.location.replace('index.html');
+        }
+      }
+
+      requestAnimationFrame(update);
+    })();
+  </script>
+</body>
+</html>
